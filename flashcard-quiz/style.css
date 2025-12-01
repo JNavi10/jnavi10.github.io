@@ -1,0 +1,223 @@
+/* 기본 설정 (이전과 동일) */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* 플래시카드 컨테이너 (이전과 동일) */
+.flashcard-container {
+    perspective: 1000px;
+    height: 250px;
+    margin-bottom: 20px;
+    position: relative; /* 피드백 아이콘의 절대 위치 기준 */
+}
+
+/* --- 피드백 아이콘 스타일 --- */
+
+.feedback-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* 여기서 크기를 카드 높이에 맞춥니다. */
+    font-size: 200px; /* 카드의 높이(250px)에 가깝게 설정 */
+    line-height: 250px; /* 카드 컨테이너의 높이(250px)와 동일하게 설정하여 수직 중앙 정렬 */
+    height: 250px; /* 높이를 명시하여 line-height와 일치시킴 */
+    width: 100%; /* 너비를 100%로 설정 */
+    
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.8; /* 반투명도 조정 */
+    transition: opacity 0.3s;
+    text-align: center; /* 텍스트 수평 중앙 정렬 */
+    margin: 0; /* 불필요한 마진 제거 */
+}
+
+.feedback-icon.correct {
+    color: rgba(76, 175, 80, 0.7); /* 초록색, 반투명 */
+}
+
+.feedback-icon.wrong {
+    color: rgba(244, 67, 54, 0.7); /* 빨간색, 반투명 */
+}
+
+/* 개별 카드 스타일 (이전과 동일) */
+.flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.front {
+    background-color: #64b5f6;
+    color: white;
+    border: 3px solid #42a5f5;
+}
+
+.back {
+    background-color: #a5d6a7;
+    color: #333;
+    border: 3px solid #81c784;
+    transform: rotateY(180deg);
+}
+
+/* 컨트롤 및 피드백 버튼 스타일 */
+.controls {
+    display: flex;
+    justify-content: flex-end; /* 오른쪽 정렬 */
+    align-items: center;
+    margin-top: 15px;
+    gap: 20px;
+}
+
+.controls button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #42a5f5;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.controls button:hover:not(:disabled) {
+    background-color: #1e88e5;
+}
+
+.controls button:disabled {
+    background-color: #bbdefb;
+    cursor: not-allowed;
+}
+
+#card-status {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* 정답/오답 버튼 스타일 */
+.feedback-buttons {
+    margin: 20px 0;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.feedback-buttons p {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.feedback-btn {
+    padding: 10px 15px;
+    font-size: 0.95em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0 5px;
+    font-weight: bold;
+}
+
+.feedback-btn.correct {
+    background-color: #4CAF50; /* 녹색 */
+    color: white;
+}
+
+.feedback-btn.correct:hover {
+    background-color: #45a049;
+}
+
+.feedback-btn.wrong {
+    background-color: #F44336; /* 빨간색 */
+    color: white;
+}
+
+.feedback-btn.wrong:hover {
+    background-color: #da190b;
+}
+
+/* 유틸리티 클래스 */
+.hidden {
+    display: none !important;
+}
+
+/* 최종 결과 화면 스타일 */
+.results-screen {
+    padding: 30px 0;
+}
+
+.results-screen h2 {
+    color: #42a5f5;
+    margin-bottom: 20px;
+}
+
+#final-score {
+    font-size: 1.4em;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.action-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: 1px solid #42a5f5;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: white;
+    color: #42a5f5;
+    margin: 0 10px;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #42a5f5;
+    color: white;
+}

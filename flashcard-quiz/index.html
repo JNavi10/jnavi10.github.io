@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>간단 플래시카드 퀴즈</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✨ 코딩 플래시카드 퀴즈 ✨</h1>
+        
+        <div id="flashcard-container" class="flashcard-container">
+            </div>
+
+        <div id="feedback-buttons" class="feedback-buttons hidden">
+            <p>이 문제에 대해 답을 알고 계셨나요?</p>
+            <button id="correct-btn" class="feedback-btn correct">✅ 알았어요 (정답)</button>
+            <button id="wrong-btn" class="feedback-btn wrong">❌ 몰랐어요 (오답)</button>
+        </div>
+
+        <div class="controls">
+            <span id="card-status"></span>
+            <button id="next-btn" disabled>다음 문제</button>
+        </div>
+
+        <div id="results-screen" class="results-screen hidden">
+            <h2>🎉 퀴즈 완료!</h2>
+            <p id="final-score"></p>
+            <button id="start-wrong-btn" class="action-btn">오답 노트 시작</button>
+            <button id="reset-btn" class="action-btn">처음부터 리셋</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
